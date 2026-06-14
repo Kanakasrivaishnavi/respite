@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respite — Liquid Narrative Wellness</title>
+  
+  <!-- Favicon / Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Ambient Cursor Glow -->
+  <div id="ambient-glow"></div>
+
+  <!-- Background 3D Three.js Droplet Canvas -->
+  <canvas id="droplet-canvas"></canvas>
+
+  <!-- Minimalist Premium Navigation Header -->
+  <header style="position: fixed; top: 0; left: 0; width: 100%; padding: 24px 4vw; display: flex; justify-content: space-between; align-items: center; z-index: 100; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+    <a href="#" style="font-family: var(--font-headline); font-size: 24px; font-weight: 700; color: var(--color-dew-white); text-decoration: none; letter-spacing: 0.05em;">RESPITE</a>
+    <nav style="display: flex; gap: 32px; align-items: center;">
+      <a href="#awakening" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s;" onmouseover="this.style.color='#A3C7B6'" onmouseout="this.style.color='#bdc9c3'">Awaken</a>
+      <a href="#journey" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s;" onmouseover="this.style.color='#A3C7B6'" onmouseout="this.style.color='#bdc9c3'">Journey</a>
+      <a href="#creation" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s;" onmouseover="this.style.color='#A3C7B6'" onmouseout="this.style.color='#bdc9c3'">Create</a>
+      <a href="#reward" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s;" onmouseover="this.style.color='#A3C7B6'" onmouseout="this.style.color='#bdc9c3'">Sanctuary</a>
+    </nav>
+    <a href="#reward" class="btn-primary" style="padding: 10px 24px; font-size: 10px; animation: none;">RITUAL</a>
+  </header>
+
+  <!-- Narrative Contents -->
+  <main class="narrative-container">
+
+    <!-- ACT I: THE AWAKENING (Hero Section) -->
+    <section id="awakening" class="narrative-section">
+      <div class="awakening-content">
+        <h5 class="label-caps">Act I: The Awakening</h5>
+        <h1 class="display-lg">Find Your <span>Sanctuary</span></h1>
+        <p class="body-lg">
+          The frantic pace of life slowed to the speed of a single, flowing drop.
+          A digital sanctuary designed to replenish, decompress, and balance.
+        </p>
+        <div class="breathing-indicator">
+          <div class="breathing-circle"></div>
+          <div class="breathing-text">Breathe In...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: THE JOURNEY (Liquid Path Scroll Narrative) -->
+    <section id="journey" class="narrative-section">
+      
+      <!-- Glowing SVG Liquid Path in background -->
+      <svg class="liquid-path-svg" viewBox="0 0 320 1800" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="liquid-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#b0cdbd" stop-opacity="0.3" />
+            <stop offset="50%" stop-color="#A3C7B6" stop-opacity="1" />
+            <stop offset="100%" stop-color="#0f291e" stop-opacity="0.8" />
+          </linearGradient>
+        </defs>
+        <!-- The path shapes the winding fluid narrative -->
+        <path class="path-base" d="M160,0 C220,150 100,300 160,450 C220,600 80,750 160,900 C240,1050 120,1200 160,1350 C200,1500 120,1650 160,1800" />
+        <path id="journey-flow-path" class="path-fill" d="M160,0 C220,150 100,300 160,450 C220,600 80,750 160,900 C240,1050 120,1200 160,1350 C200,1500 120,1650 160,1800" />
+      </svg>
+
+      <!-- Floating fruit slice parallax decoratives -->
+      <img src="assets/apple-slice.png" id="fruit-apple" class="floating-fruit" style="top: 250px; left: 15%;" alt="Apple Slice">
+      <img src="assets/cucumber-slice.png" id="fruit-cucumber" class="floating-fruit" style="top: 750px; right: 15%;" alt="Cucumber Slice">
+      <img src="assets/mint-leaf.png" id="fruit-mint" class="floating-fruit" style="top: 1250px; left: 18%;" alt="Mint Leaf">
+
+      <!-- Scroll cards (Frosted Glassmorphism panels) -->
+      <div class="journey-card left glass-panel">
+        <h5 class="label-caps" style="opacity: 1; transform: none;">Orchard To Bottle</h5>
+        <h3 class="display-lg" style="font-size: 36px; line-height: 44px; text-align: left; opacity: 1; transform: none; margin-bottom: 16px;">Pure, Raw, <span>Living</span> Quality</h3>
+        <p class="body-lg" style="text-align: left; font-size: 16px; margin: 0; opacity: 1; transform: none;">
+          Nature’s story unfolds on a deep, forest-green canvas where photorealistic ingredients organic elements drift along a path of complete transparency. We treat every leaf, drop, and seed as sacred.
+        </p>
+      </div>
+
+      <div class="journey-card right glass-panel">
+        <h5 class="label-caps" style="opacity: 1; transform: none;"> Sensory Sanctuary</h5>
+        <h3 class="display-lg" style="font-size: 36px; line-height: 44px; text-align: left; opacity: 1; transform: none; margin-bottom: 16px;">Replenish the <span>Soul</span></h3>
+        <p class="body-lg" style="text-align: left; font-size: 16px; margin: 0; opacity: 1; transform: none;">
+          Our organic cold-pressed liquids carry the molecular memory of natural vitality, designed to hydrate cells and calm the busy mind. Take this moment for self-care and recovery.
+        </p>
+      </div>
+
+      <div class="journey-card left glass-panel">
+        <h5 class="label-caps" style="opacity: 1; transform: none;">True Transparency</h5>
+        <h3 class="display-lg" style="font-size: 36px; line-height: 44px; text-align: left; opacity: 1; transform: none; margin-bottom: 16px;">Give Time to Your <span>Heart</span></h3>
+        <p class="body-lg" style="text-align: left; font-size: 16px; margin: 0; opacity: 1; transform: none;">
+          In a world obsessed with efficiency and constant acceleration, we celebrate the slow ritual of deliberate nourishing. Every sip is an invitation to breathe, sit back, and replenish your core energy.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ACT III: THE CREATION (Digital Blender Interactive) -->
+    <section id="creation" class="narrative-section">
+      <div class="awakening-content" style="margin-bottom: 60px;">
+        <h5 class="label-caps">Act III: The Creation</h5>
+        <h2 class="display-lg" style="font-size: 54px; line-height: 64px;">Mix Your Own <span>Rhythm</span></h2>
+        <p class="body-lg">
+          Interact with nature. Drag and drop "Fruit Bubbles" into the blender to formulate your personalized, restorative liquid moment.
+        </p>
+      </div>
+
+      <div class="blender-station glass-panel" style="opacity: 1; transform: none; display: flex;">
+        <!-- Left: Ingredients Selection Dock -->
+        <div class="bubbles-dock">
+          <h3 class="dock-title">Select Base</h3>
+          <p style="font-size: 12px; color: var(--color-on-primary-container); margin-bottom: 16px; line-height: 18px;">
+            Drag these active botanical orbs into the blender jar to extract their pure essence.
+          </p>
+          <div class="fruit-orbs-container">
+            <div class="fruit-orb" draggable="true" id="orb-apple" data-color="#E85D5D" data-flavor="Crisp Apple" data-effect="Mental Clarity">
+              <img src="assets/apple-slice.png" alt="Apple">
+              <span>Apple</span>
+            </div>
+            <div class="fruit-orb" draggable="true" id="orb-cucumber" data-color="#84CF96" data-flavor="Cool Cucumber" data-effect="Deep Hydration">
+              <img src="assets/cucumber-slice.png" alt="Cucumber">
+              <span>Cucumber</span>
+            </div>
+            <div class="fruit-orb" draggable="true" id="orb-mint" data-color="#56BCA3" data-flavor="Fresh Mint" data-effect="Refreshing Calm">
+              <img src="assets/mint-leaf.png" alt="Mint">
+              <span>Mint</span>
+            </div>
+            <div class="fruit-orb" draggable="true" id="orb-spinach" data-color="#2D7A47" data-flavor="Organic Spinach" data-effect="Cellular Recovery">
+              <img src="assets/spinach-leaf.png" alt="Spinach">
+              <span>Spinach</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Interactive Blender Display -->
+        <div class="blender-display" id="blender-target">
+          <div class="blender-lid"></div>
+          <div class="blender-liquid" id="blender-fluid">
+            <!-- Custom dynamic SVG wave overlay -->
+            <svg class="liquid-wave" viewBox="0 0 120 28" fill="inherit">
+              <path d="M0,15 C30,5 90,25 120,15 L120,40 L0,40 Z" />
+            </svg>
+            <!-- Blender particles canvas -->
+            <canvas id="blender-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></canvas>
+          </div>
+          
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; pointer-events: none; text-align: center;">
+            <p id="blender-prompt" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.4);">
+              Drop Ingredients Here
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Action Trigger & Formulator Info -->
+        <div class="blend-trigger-container">
+          <div class="blender-info" style="width: 100%;">
+            <h4 id="recipe-name">Sanctuary Blend</h4>
+            <p id="recipe-details" style="margin-top: 8px; font-size: 13px; color: var(--color-secondary);">
+              Your formula is empty. Drop botanical bubbles to blend your wellness sanctuary.
+            </p>
+            <div id="recipe-stats" style="margin-top: 16px; display: none;">
+              <span id="stat-effect" style="display: inline-block; font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-liquid-accent); padding: 4px 10px; background: rgba(163, 199, 182, 0.1); border-radius: 99px;">
+                CALMING
+              </span>
+            </div>
+          </div>
+          <button id="btn-blend" class="btn-primary" style="margin-top: 24px; width: 100%; animation: none;" disabled>
+            Blend Extract
+          </button>
+          <button id="btn-reset-blender" style="margin-top: 12px; background: transparent; border: none; font-size: 11px; color: rgba(255,255,255,0.4); cursor: pointer; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: underline;" onmouseover="this.style.color='#F7FBF9'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">
+            Reset Blender
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: THE REWARD (Interactive Checkout & Bottle) -->
+    <section id="reward" class="narrative-section">
+      <div class="reward-container">
+        
+        <!-- Interactive Tilting Product Bottle -->
+        <div class="bottle-visual-wrapper glass-panel" style="opacity: 1; transform: none; display: flex; justify-content: center; align-items: center; padding: 24px; background: radial-gradient(circle at center, rgba(163, 199, 182, 0.1) 0%, rgba(15, 41, 30, 0.2) 70%);">
+          <div class="bottle-element" id="interactive-bottle">
+            <!-- SVG Bottle representation drawing organic wellness -->
+            <svg viewBox="0 0 200 500" width="100%" height="100%">
+              <!-- Bottle Body Shadow -->
+              <defs>
+                <linearGradient id="bottle-liquid-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0f291e" />
+                  <stop offset="30%" stop-color="#2D7A47" />
+                  <stop offset="70%" stop-color="#84CF96" />
+                  <stop offset="100%" stop-color="#0f291e" />
+                </linearGradient>
+                <linearGradient id="glass-glare" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.0)" />
+                  <stop offset="10%" stop-color="rgba(255,255,255,0.15)" />
+                  <stop offset="20%" stop-color="rgba(255,255,255,0.0)" />
+                  <stop offset="90%" stop-color="rgba(255,255,255,0.0)" />
+                  <stop offset="95%" stop-color="rgba(255,255,255,0.25)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0.0)" />
+                </linearGradient>
+              </defs>
+              
+              <!-- Liquid Inside Bottle -->
+              <path id="bottle-fluid-path" d="M40,140 Q40,110 55,90 L60,80 L60,70 L140,70 L140,80 L145,90 Q160,110 160,140 L160,430 Q160,460 135,460 L65,460 Q40,460 40,430 Z" fill="url(#bottle-liquid-grad)" style="transition: fill 1s ease;" />
+              
+              <!-- Glass Outline / Highlights -->
+              <path d="M40,140 Q40,110 55,90 L60,80 L60,50 L140,50 L140,80 L145,90 Q160,110 160,140 L160,430 Q160,460 135,460 L65,460 Q40,460 40,430 Z" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.5" />
+              <!-- Glare reflection -->
+              <path d="M42,140 Q42,112 56,92 L62,82 L62,52 L138,52 L138,82 L144,92 Q158,112 158,140 L158,428 Q158,458 133,458 L67,458 Q42,458 42,428 Z" fill="url(#glass-glare)" />
+              
+              <!-- Cap -->
+              <rect x="54" y="32" width="92" height="20" rx="4" fill="#07140F" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+              
+              <!-- Botanical Label -->
+              <rect x="50" y="180" width="100" height="180" rx="10" fill="rgba(18, 20, 19, 0.85)" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+              <text x="100" y="220" font-family="'Libre Caslon Text', serif" font-size="16" fill="#F7FBF9" text-anchor="middle" font-weight="bold" letter-spacing="1">RESPITE</text>
+              <text id="label-blend-type" x="100" y="250" font-family="'DM Sans', sans-serif" font-size="9" fill="#A3C7B6" text-anchor="middle" font-weight="500" letter-spacing="1.5">SANCTUARY EXTRACT</text>
+              
+              <!-- Decorative graphic leaf on label -->
+              <path d="M100,270 Q115,280 100,310 Q85,280 100,270 Z" fill="#b0cdbd" opacity="0.6" />
+              <path d="M100,280 L100,312" stroke="#121413" stroke-width="1" />
+              
+              <text x="100" y="340" font-family="'DM Sans', sans-serif" font-size="7" fill="rgba(255,255,255,0.4)" text-anchor="middle" letter-spacing="2">GIVE TIME TO YOUR HEART</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Checkout Form Panel -->
+        <div class="checkout-form-panel glass-panel" style="opacity: 1; transform: none;">
+          <h5 class="label-caps">Act IV: The Reward</h5>
+          <h2 class="checkout-title">Begin Your <span>Ritual</span></h2>
+          <p class="checkout-subtitle">
+            Order your bespoke botanical blend today and claim your physical digital sanctuary. Complete the rhythm.
+          </p>
+          
+          <form id="claim-form" onsubmit="event.preventDefault(); alert('Your sanctuary ritual order has been placed successfully. Give time to your heart!');">
+            <div class="input-group">
+              <input type="text" id="cust-name" required placeholder=" ">
+              <label for="cust-name">Your Full Name</label>
+            </div>
+            
+            <div class="input-group">
+              <input type="email" id="cust-email" required placeholder=" ">
+              <label for="cust-email">Email Address</label>
+            </div>
+            
+            <div class="input-group">
+              <input type="text" id="cust-address" required placeholder=" ">
+              <label for="cust-address">Delivery Address</label>
+            </div>
+            
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 16px;">
+              Complete Sanctuary Ritual
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Premium Footer -->
+  <footer style="position: relative; z-index: 5; text-align: center; padding: 48px 24px; border-top: 1px solid rgba(255,255,255,0.03); background: #07140F; color: rgba(255,255,255,0.3); font-size: 12px; letter-spacing: 0.1em;">
+    <p>© 2026 RESPITE INC. ALL RIGHTS RESERVED. — GIVE TIME TO YOUR HEART.</p>
+  </footer>
+
+  <!-- CDNs for External Libraries -->
+  <!-- Three.js (Core 3D Engine) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP & ScrollTrigger (Core Animation Engines) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Interactive Logic Scripts -->
+  <script src="droplet.js"></script>
+  <script src="blender.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,663 @@
+/* 
+ * Respite: Liquid Narrative Wellness
+ * Design System Core Styles
+ */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  /* Color System */
+  --color-background: #121413;
+  --color-surface: #121413;
+  --color-surface-bright: #383938;
+  --color-surface-container: #1f201f;
+  --color-surface-container-high: #292a29;
+  
+  --color-primary: #b0cdbd;
+  --color-on-primary: #1c352a;
+  --color-primary-container: #0f291e; /* Forest Green */
+  --color-on-primary-container: #769283;
+  
+  --color-secondary: #bdc9c3;
+  --color-secondary-container: #404b47;
+  
+  --color-dew-white: #F7FBF9;
+  --color-moss-dark: #07140F;
+  --color-liquid-accent: #A3C7B6;
+  
+  --glass-stroke: rgba(255, 255, 255, 0.12);
+  --glass-bg: rgba(15, 41, 30, 0.35); /* Translucent Forest Green */
+  --glass-blur: 20px;
+  
+  /* Fonts */
+  --font-headline: 'Libre Caslon Text', serif;
+  --font-body: 'DM Sans', sans-serif;
+  
+  /* Spacing Scale */
+  --section-gap: 160px;
+  --content-inset: 24px;
+}
+
+/* Base Reset & Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-background);
+  color: var(--color-dew-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #0a2016 0%, var(--color-background) 80%);
+  overflow-x: hidden;
+}
+
+/* Custom Selection */
+::selection {
+  background: var(--color-liquid-accent);
+  color: var(--color-moss-dark);
+}
+
+/* Ambient Cursor Spotlight Glow */
+#ambient-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(163, 199, 182, 0.08), transparent 70%);
+  transition: opacity 1.5s ease;
+}
+
+/* Background Canvas for 3D Elements */
+#droplet-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Structured Layout - Narrative Sections */
+.narrative-container {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+}
+
+.narrative-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 80px var(--content-inset);
+  margin-bottom: var(--section-gap);
+}
+
+/* Typography Classes */
+.display-lg {
+  font-family: var(--font-headline);
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 84px;
+  letter-spacing: -0.02em;
+  color: var(--color-dew-white);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.display-lg span {
+  font-style: italic;
+  font-family: var(--font-headline);
+  color: var(--color-primary);
+}
+
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: 0.01em;
+  color: var(--color-secondary);
+  max-width: 600px;
+  text-align: center;
+  margin: 24px auto;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.label-caps {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-liquid-accent);
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Glassmorphism Containers */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-stroke);
+  border-radius: 24px;
+  padding: 48px;
+  max-width: 800px;
+  width: 100%;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transform: translateY(50px);
+  margin-top: 40px;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-moss-dark);
+  background: var(--color-primary);
+  border: 1px solid var(--glass-stroke);
+  border-radius: 9999px;
+  padding: 16px 36px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(176, 205, 189, 0.2);
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  animation: heartbeat 3s infinite ease-in-out;
+  outline: none;
+}
+
+.btn-primary:hover {
+  background: var(--color-dew-white);
+  box-shadow: 0 15px 40px rgba(247, 251, 249, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Heartbeat Pulsing Animation */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(176, 205, 189, 0.2);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 15px 40px rgba(176, 205, 189, 0.35);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(176, 205, 189, 0.2);
+  }
+}
+
+/* Act I: Awakening Layout */
+#awakening {
+  height: 100vh;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.awakening-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  text-align: center;
+}
+
+.breathing-indicator {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  animation: fadeIn 2s 1.5s forwards ease-out;
+}
+
+.breathing-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(163, 199, 182, 0.3);
+  border: 1px solid var(--color-liquid-accent);
+  margin-bottom: 12px;
+  animation: expandContract 8s infinite ease-in-out;
+}
+
+.breathing-text {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-on-primary-container);
+  animation: textBreathe 8s infinite ease-in-out;
+}
+
+@keyframes expandContract {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0px rgba(163, 199, 182, 0.4);
+  }
+  50% {
+    transform: scale(2.8);
+    background: rgba(163, 199, 182, 0.7);
+    box-shadow: 0 0 20px 8px rgba(163, 199, 182, 0.2);
+  }
+}
+
+@keyframes textBreathe {
+  0%, 100% {
+    content: "Breathe In";
+    opacity: 0.5;
+  }
+  50% {
+    content: "Breathe Out";
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Act II: The Journey SVG Liquid Path & Layout */
+#journey {
+  min-height: 200vh; /* Extremely tall to accommodate scroll path */
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+}
+
+/* SVG Liquid Path Layout */
+.liquid-path-svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.path-base {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.03);
+  stroke-width: 4;
+}
+
+.path-fill {
+  fill: none;
+  stroke: url(#liquid-gradient);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(163, 199, 182, 0.5));
+}
+
+.journey-card {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 240px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.journey-card.left {
+  align-self: flex-start;
+  margin-left: 10%;
+}
+
+.journey-card.right {
+  align-self: flex-end;
+  margin-right: 10%;
+}
+
+/* Floating Fruit Slice Parallax in Act II */
+.floating-fruit {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.75;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,0.4));
+  transition: transform 0.1s ease-out;
+}
+
+/* Act III: The Creation / Digital Blender Layout */
+#creation {
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.blender-station {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  gap: 48px;
+  z-index: 10;
+}
+
+/* Fruit Bubbles Selection Area */
+.bubbles-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 300px;
+}
+
+.dock-title {
+  font-family: var(--font-headline);
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--color-dew-white);
+}
+
+.fruit-orbs-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.fruit-orb {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15), inset 0 2px 5px rgba(255,255,255,0.05);
+}
+
+.fruit-orb:hover {
+  transform: translateY(-6px) scale(1.05);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25), inset 0 2px 10px rgba(255,255,255,0.1);
+}
+
+.fruit-orb:active {
+  cursor: grabbing;
+}
+
+.fruit-orb img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  transition: transform 0.3s ease;
+}
+
+.fruit-orb span {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-secondary);
+  margin-top: 8px;
+  pointer-events: none;
+}
+
+/* Dynamic Blender Jar Representation */
+.blender-display {
+  position: relative;
+  width: 320px;
+  height: 480px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 40px 40px 20px 20px;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.blender-lid {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 24px;
+  background: var(--color-primary-container);
+  border: 1px solid var(--glass-stroke);
+  border-radius: 0 0 12px 12px;
+  z-index: 5;
+}
+
+.blender-liquid {
+  width: 100%;
+  height: 0%; /* Dynamic */
+  background: rgba(176, 205, 189, 0.2);
+  transition: height 1s cubic-bezier(0.19, 1, 0.22, 1), background 1s ease;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 18px 18px;
+}
+
+/* Beautiful moving wavy liquid surface */
+.liquid-wave {
+  position: absolute;
+  top: -15px;
+  left: -50%;
+  width: 200%;
+  height: 40px;
+  fill: inherit;
+  opacity: 0.85;
+}
+
+/* Blender control button */
+.blend-trigger-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+}
+
+.blender-info {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-stroke);
+  background: rgba(255,255,255,0.02);
+  text-align: center;
+}
+
+.blender-info h4 {
+  font-family: var(--font-headline);
+  font-size: 18px;
+  color: var(--color-dew-white);
+  margin-bottom: 6px;
+}
+
+.blender-info p {
+  font-size: 13px;
+  color: var(--color-on-primary-container);
+  line-height: 18px;
+}
+
+/* Act IV: The Reward / Checkout Layout */
+#reward {
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.reward-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  max-width: 1000px;
+  width: 100%;
+  gap: 60px;
+  z-index: 10;
+}
+
+.bottle-visual-wrapper {
+  position: relative;
+  width: 350px;
+  height: 550px;
+  perspective: 1000px;
+}
+
+.bottle-element {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  filter: drop-shadow(0 30px 50px rgba(0,0,0,0.5));
+}
+
+.bottle-visual-wrapper:hover .bottle-element {
+  transform: rotateZ(8deg) translateY(-10px) rotateY(15deg);
+}
+
+.checkout-form-panel {
+  flex: 1;
+  max-width: 500px;
+}
+
+.checkout-title {
+  font-family: var(--font-headline);
+  font-size: 40px;
+  line-height: 48px;
+  color: var(--color-dew-white);
+  margin-bottom: 12px;
+}
+
+.checkout-subtitle {
+  font-size: 15px;
+  color: var(--color-secondary);
+  margin-bottom: 32px;
+  line-height: 24px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.input-group label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-on-primary-container);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-dew-white);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  transition: border-bottom 0.3s ease;
+}
+
+.input-group input:focus {
+  border-bottom: 1px solid var(--color-primary);
+}
+
+/* Floating label when active */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+  top: -16px;
+  font-size: 10px;
+  color: var(--color-liquid-accent);
+}
+
+/* Responsive Styles */
+@media (max-width: 900px) {
+  .blender-station {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  
+  .bubbles-dock, .blend-trigger-container {
+    width: 100%;
+    max-width: 320px;
+  }
+  
+  .reward-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+  
+  .display-lg {
+    font-size: 44px;
+    line-height: 52px;
+  }
+}
+
+@media (max-width: 600px) {
+  .journey-card.left, .journey-card.right {
+    align-self: center;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  .liquid-path-svg {
+    display: none; /* Hide SVG path on small screens */
+  }
+}
